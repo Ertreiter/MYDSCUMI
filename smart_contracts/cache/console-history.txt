@@ -1,0 +1,5 @@
+node founder_assignment.js
+const contract = await ethers.getContractAt("DSCUMICommunityNFT", "0x823C7de79b09738b3AC04e31A7afB61F9d94EA55"); const tx = await contract.mintFounderNFT("YOUR_WALLET_ADDRESS", "Your Name", 1704067200);await tx.wait();
+const contract = await ethers.getContractAt("DSCUMICommunityNFT","0x823C7de79b09738b3AC04e31A7afB61F9d94EA55");const tx = await contract.mintFounderNFT("YOUR_WALLET_ADDRESS", 
+const contract = await ethers.getContractAt("DSCUMICommunityNFT","0x823C7de79b09738b3AC04e31A7afB61F9d94EA55");const tx = await contract.mintFounderNFT("YOUR_WALLET_ADDRESS", "Your 
+const contract = await ethers.getContractAt("DSCUMICommunityNFT", 

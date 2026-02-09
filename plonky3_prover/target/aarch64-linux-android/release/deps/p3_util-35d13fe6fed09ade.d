@@ -1,0 +1,11 @@
+/home/ertreiter/AndroidStudioProjects/MYDSCUMI/plonky3_prover/target/aarch64-linux-android/release/deps/p3_util-35d13fe6fed09ade.d: /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/lib.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/array_serialization.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/linear_map.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/transpose.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/zip_eq.rs
+
+/home/ertreiter/AndroidStudioProjects/MYDSCUMI/plonky3_prover/target/aarch64-linux-android/release/deps/libp3_util-35d13fe6fed09ade.rlib: /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/lib.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/array_serialization.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/linear_map.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/transpose.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/zip_eq.rs
+
+/home/ertreiter/AndroidStudioProjects/MYDSCUMI/plonky3_prover/target/aarch64-linux-android/release/deps/libp3_util-35d13fe6fed09ade.rmeta: /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/lib.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/array_serialization.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/linear_map.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/transpose.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/zip_eq.rs
+
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/lib.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/array_serialization.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/linear_map.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/transpose.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/util/src/zip_eq.rs:

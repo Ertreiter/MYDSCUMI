@@ -1,0 +1,51 @@
+[package]
+name = "plonky3_prover"
+version = "0.1.0"
+edition = "2021"
+description = "Plonky3-based proof of personhood for DSCUMI"
+
+[lib]
+name = "plonky3_prover"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+# Plonky3 core libraries from Polygon
+p3-field = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-baby-bear = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-goldilocks = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-challenger = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-commit = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-matrix = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-air = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-uni-stark = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-symmetric = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-poseidon2 = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-merkle-tree = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-fri = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+p3-keccak-air = { git = "https://github.com/Plonky3/Plonky3.git", branch = "main" }
+
+# JNI for Android binding
+jni = { version = "0.21", features = ["invocation"] }
+
+# Cryptographic primitives
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = "1.3"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.13"
+log = "0.4"

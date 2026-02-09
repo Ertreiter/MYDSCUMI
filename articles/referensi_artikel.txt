@@ -1,0 +1,86 @@
+1. Teknologi Blockchain berbasis Non Fungible Token sebagai Penghargaan Partisipasi Donor Darah 
+Moleo, A. S., Hasanuddin, T., Darwis, H., & Harlinda, H. (2024). 
+https://e-journal.hamzanwadi.ac.id/index.php/edumatic/article/view/28005
+
+2. Implementasi Metode Haversine Formula Untuk Menentukan Jarak Terdekat Pada Pengantaran Air Galon Depot Anantama Berbasis Android
+MF Mahatmi, T Hasanuddin, F Umar 2022
+https://jurnal.fikom.umi.ac.id/index.php/BUSITI/article/viewFile/1098/421
+
+3. Kombinasi Teknik Pemodelan Prototipe pada Aplikasi Mobile untuk Monitoring Pengiriman Sampah Daur Ulang
+MHN Fauzi, PLL Belluano, M Hasnawi 2025
+https://jtiik.ub.ac.id/index.php/jtiik/article/download/8936/1440
+
+4.Pengembangan Aplikasi Laporkes Sebagai Media Komunikasi Antara Masyarakat Biasa, Fasilitas Kesehatan, Puskesmas, dan Dinas Kesehatan
+A Muchtar, M Hasnawi, D Ikram, NAP Bumi, A Rahman, NAS Yani, ... 2024
+https://ejournal.uniramalang.ac.id/index.php/i-com/article/download/4604/2926
+
+5. Aplikasi Rekapilutasi Hasil Belajar Siswa Berbasis Android pada SDIT Tunas Permata Sanana
+Rukmiati Sapsuha(1*); Harlinda Harlinda(2); Nia Kurniati(3); 2022
+https://jurnal.fikom.umi.ac.id/index.php/BUSITI/article/view/1428
+
+artikel biasa
+1. Faktor Kunci Keberhasilan Implementasi Blockchain dalam Identitas Berdaulat untuk Mendukung Target Pembangunan Berkelanjutan
+Penulis: Ega Pameza Putra & Farisya Setiadi
+Tahun: 2024
+🔗 https://jurnal.unidha.ac.id/index.php/jteksis/article/view/1582
+
+2. Implementasi Pengenalan Wajah dengan Verifikasi Blockchain untuk Autentikasi (metode SHA-256)
+Fiqri Khalid Aziz & Rizal Rachman
+2024
+https://jurnal.umt.ac.id/index.php/jika/article/view/14978
+
+3. Implementasi Blockchain pada Pemadanan NIK dan NPWP sebagai Langkah Optimalisasi Keamanan Data Wajib Pajak
+Penulis: Ahmad Fariz Sabili, Mochammad Zainul Arifin, Sri Wahyuni
+Tahun: 2023
+🔗 https://jurnal.pknstan.ac.id/index.php/JPI/article/view/2470
+
+4. Adopsi Teknologi Blockchain di Sektor Publik: Peluang Pembentukan Sistem Identitas Digital Nasional di Era VUCA
+Penulis: Lilis Ratna Suminar & Alih Aji Nugroho
+Tahun: 2022
+🔗 http://ejournal.upnjatim.ac.id/index.php/jdg/article/view/3396
+
+5. Tinjauan Sistematis Blockchain untuk Penguatan Keamanan Data pada Infrastruktur Digital Indonesia
+Penulis: Kelvin Sitorus dkk
+Tahun: 2023
+🔗 https://ejurnal.kampusakademik.co.id/index.php/jmia/article/view/6699
+
+6. Blockchain-Based Decentralized Identity Management System with AI and Merkle Trees
+Penulis: Hoang Viet Anh Le, Quoc Duy Nam Nguyen, Nakano Tadashi, Thi Hong Tran
+Tahun: 2025
+🔗 https://www.mdpi.com/2073-431X/14/7/289x
+
+7. Decentralized Identity Authentication with Auditability and Privacy
+Penulis: Anish Alangot, Pawel Szalachowski, Dinh Thai Thuan Anh
+Tahun: 2023
+🔗 https://www.mdpi.com/1999-4893/16/1/4
+
+8. A Blockchain-Based Federated Identity Management System (None Shall Pass)
+Penulis: Shlok Gilda, Tanvi Jain, Aashish Dhalla
+Tahun: 2022
+🔗 https://arxiv.org/abs/2207.02207
+
+9. The Horcrux Protocol: A Method for Decentralized Biometric-Based Self-Sovereign Identity
+Penulis: Asem Othman & John Callahan
+Tahun: 2017
+🔗 https://arxiv.org/abs/1711.07127
+
+10. Portable Trust: Biometric-Based Authentication & Blockchain Storage for Self-Sovereign Identity Systems
+Penulis: J. Hammudoglu, J. Sparreboom, M. Savvidis, et al.
+Tahun: 2017
+🔗 https://arxiv.org/abs/1706.03744
+
+
+dari publisher
+
+MODEL PERANCANGAN SISTEM TERDESENTRALISASI UNTUK KEAMANAN DATA GENETIKA MANUSIA BERBASIS BLOCKCHAIN DAN IPFS 
+2025 juli
+https://jurnal.univrab.ac.id/index.php/rabit/article/view/6015
+
+TRANSFORMASI DIGITAL UMKM MELALUI APLIKASI JOKER (JASA ORDER KETIKA MAGER) 
+2025 juli
+https://jurnal.univrab.ac.id/index.php/rabit/article/view/6208
+
+SISTEM PAKAR HYBRID BERBASIS ANDROID DENGAN OPTIMASI CERTAINTY FACTOR UNTUK DIAGNOSIS PENYAKIT MENULAR DI FASILITAS KESEHATAN TERBATAS 
+2025 juli
+https://jurnal.univrab.ac.id/index.php/rabit/article/view/6238
+

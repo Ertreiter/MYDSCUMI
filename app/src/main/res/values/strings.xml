@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">DSCUMI</string>
+    <string name="deep_link_wallet_scheme">mydscumi</string>
+    <string name="deep_link_wallet_host">wallet-connect</string>
+</resources>

@@ -1,0 +1,24 @@
+{
+  "name": "dscumi-dapp",
+  "version": "1.0.0",
+  "description": "DSCUMI Digital Identity DApp with ZKP on Polygon",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve -l 3000 .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "blockchain",
+    "identity",
+    "zkp",
+    "polygon",
+    "ethereum",
+    "dapp"
+  ],
+  "author": "DSCUMI Team",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}

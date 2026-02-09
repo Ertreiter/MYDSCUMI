@@ -1,0 +1,11 @@
+/home/ertreiter/AndroidStudioProjects/MYDSCUMI/plonky3_prover/target/i686-linux-android/release/deps/p3_goldilocks-6c8875478dcea8c3.d: /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/lib.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/extension.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/goldilocks.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/mds.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/poseidon2.rs
+
+/home/ertreiter/AndroidStudioProjects/MYDSCUMI/plonky3_prover/target/i686-linux-android/release/deps/libp3_goldilocks-6c8875478dcea8c3.rlib: /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/lib.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/extension.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/goldilocks.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/mds.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/poseidon2.rs
+
+/home/ertreiter/AndroidStudioProjects/MYDSCUMI/plonky3_prover/target/i686-linux-android/release/deps/libp3_goldilocks-6c8875478dcea8c3.rmeta: /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/lib.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/extension.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/goldilocks.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/mds.rs /home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/poseidon2.rs
+
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/lib.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/extension.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/goldilocks.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/mds.rs:
+/home/ertreiter/.cargo/git/checkouts/plonky3-7d8a3b21a665a86f/f723a7f/goldilocks/src/poseidon2.rs:

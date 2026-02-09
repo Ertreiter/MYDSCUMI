@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSCUMI DApp - Digital Identity</title>
+    <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js" type="application/javascript"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e6f, #4a5d8f);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #6E8EDB, #4F63A6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #ccc;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+        
+        h2 {
+            color: #6E8EDB;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #4F63A6, #6E8EDB);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 99, 166, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .form-group {
+            margin: 15px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1em;
+        }
+        
+        .status {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            display: block;
+        }
+        
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+            display: block;
+        }
+        
+        .wallet-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .wallet-address {
+            font-family: monospace;
+            word-break: break-all;
+            margin-top: 5px;
+            color: #6E8EDB;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DSCUMI DApp</h1>
+            <p class="subtitle">Digital Identity with ZKP on Polygon</p>
+        </header>
+        
+        <div class="wallet-info">
+            <h3>Wallet Connection</h3>
+            <div id="wallet-status">Not connected</div>
+            <div id="wallet-address" class="wallet-address"></div>
+            <button id="connect-wallet" class="btn">Connect Wallet</button>
+        </div>
+        
+        <div class="section">
+            <h2>Register Identity</h2>
+            <div class="form-group">
+                <label for="fingerprint-hash">Fingerprint Hash:</label>
+                <input type="text" id="fingerprint-hash" placeholder="Enter fingerprint hash">
+            </div>
+            <div class="form-group">
+                <label for="zkp-commitment">ZKP Commitment:</label>
+                <input type="text" id="zkp-commitment" placeholder="Enter ZKP commitment">
+            </div>
+            <div class="form-group">
+                <label for="zkp-challenge">ZKP Challenge:</label>
+                <input type="text" id="zkp-challenge" placeholder="Enter ZKP challenge">
+            </div>
+            <div class="form-group">
+                <label for="zkp-response">ZKP Response:</label>
+                <input type="text" id="zkp-response" placeholder="Enter ZKP response">
+            </div>
+            <button id="register-identity" class="btn" disabled>Register Identity</button>
+        </div>
+        
+        <div class="section">
+            <h2>Verify Identity</h2>
+            <div class="form-group">
+                <label for="verify-wallet">Wallet Address to Verify:</label>
+                <input type="text" id="verify-wallet" placeholder="Enter wallet address">
+            </div>
+            <button id="verify-identity" class="btn" disabled>Verify Identity</button>
+        </div>
+        
+        <div class="section">
+            <h2>Community Membership</h2>
+            <div class="form-group">
+                <label for="member-name">Name:</label>
+                <input type="text" id="member-name" placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+                <label for="period-joined">Period/Semester Joined:</label>
+                <input type="text" id="period-joined" placeholder="e.g., 2023/2024">
+            </div>
+            
+            <div class="grid">
+                <button id="mint-founder-nft" class="btn" style="background: linear-gradient(45deg, #d32f2f, #b71c1c);">Assign Founder (Contract Owner Only)</button>
+                <button id="mint-community-nft-member" class="btn" disabled>Register as Member (Self-Registration)</button>
+            </div>
+            
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="member-tier">Assign Higher Tier (Leaders Only):</label>
+                <select id="member-tier" class="btn" style="width:100%; padding:12px; margin-top:5px;">
+                    <option value="1">Core Team</option>
+                    <option value="2">Co-Leader</option>
+                    <option value="3">Leader</option>
+                </select>
+                <button id="mint-community-nft-higher" class="btn" disabled style="margin-top: 10px;">Assign Selected Tier</button>
+            </div>
+            
+            <p style="margin: 10px 0; color: #ccc; font-size: 0.9em;">
+                Note: Founder can only be assigned once by contract owner. Leader and Co-Leader tiers can only be assigned by existing community leaders.
+            </p>
+        </div>
+        
+        <div class="section">
+            <h2>Identity Information</h2>
+            <div id="identity-info">
+                <p>Connect your wallet and register or verify an identity to see details here.</p>
+            </div>
+        </div>
+        
+        <div id="status-message" class="status"></div>
+    </div>
+
+    <script>
+        // Contract ABI for main identity contract (with ZKP functionality)
+        const identityContractABI = [
+            {
+                "inputs": [
+                    { "internalType": "string", "name": "fingerprintHash", "type": "string" },
+                    { "internalType": "string", "name": "commitment", "type": "string" },
+                    { "internalType": "string", "name": "challenge", "type": "string" },
+                    { "internalType": "string", "name": "response", "type": "string" }
+                ],
+                "name": "registerIdentityWithZKP",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "wallet", "type": "address" }
+                ],
+                "name": "verifyIdentity",
+                "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "wallet", "type": "address" }
+                ],
+                "name": "getIdentity",
+                "outputs": [
+                    { "internalType": "string", "name": "fingerprintHash", "type": "string" },
+                    { "internalType": "string", "name": "zkpProof", "type": "string" },
+                    { "internalType": "uint256", "name": "registrationDate", "type": "uint256" },
+                    { "internalType": "bool", "name": "exists", "type": "bool" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "wallet", "type": "address" },
+                    { "internalType": "uint256", "name": "nftTokenId", "type": "uint256" }
+                ],
+                "name": "grantCommunityMembership",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "wallet", "type": "address" }
+                ],
+                "name": "isCommunityMember",
+                "outputs": [
+                    { "internalType": "bool", "name": "", "type": "bool" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            }
+        ];
+        
+        // Contract ABI for community NFT contract
+        const communityNFTContractABI = [
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "to", "type": "address" },
+                    { "internalType": "string", "name": "name", "type": "string" },
+                    { "internalType": "uint256", "name": "periodJoined", "type": "uint256" }
+                ],
+                "name": "mintFounderNFT",
+                "outputs": [
+                    { "internalType": "uint256", "name": "", "type": "uint256" }
+                ],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "string", "name": "name", "type": "string" },
+                    { "internalType": "uint256", "name": "periodJoined", "type": "uint256" }
+                ],
+                "name": "mintCommunityNFTForMember",
+                "outputs": [
+                    { "internalType": "uint256", "name": "", "type": "uint256" }
+                ],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "to", "type": "address" },
+                    { "internalType": "string", "name": "name", "type": "string" },
+                    { "internalType": "uint8", "name": "tier", "type": "uint8" },
+                    { "internalType": "uint256", "name": "periodJoined", "type": "uint256" }
+                ],
+                "name": "mintCommunityNFT",
+                "outputs": [
+                    { "internalType": "uint256", "name": "", "type": "uint256" }
+                ],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+                ],
+                "name": "getMemberInfo",
+                "outputs": [
+                    { "internalType": "string", "name": "name", "type": "string" },
+                    { "internalType": "uint8", "name": "tier", "type": "uint8" },
+                    { "internalType": "uint256", "name": "dateJoined", "type": "uint256" },
+                    { "internalType": "uint256", "name": "periodJoined", "type": "uint256" },
+                    { "internalType": "bool", "name": "isActive", "type": "bool" },
+                    { "internalType": "address", "name": "walletAddress", "type": "address" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "addr", "type": "address" }
+                ],
+                "name": "isCoLeaderOrLeader",
+                "outputs": [
+                    { "internalType": "bool", "name": "", "type": "bool" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "address", "name": "addr", "type": "address" }
+                ],
+                "name": "isFounder",
+                "outputs": [
+                    { "internalType": "bool", "name": "", "type": "bool" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "founderExists",
+                "outputs": [
+                    { "internalType": "bool", "name": "", "type": "bool" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+                ],
+                "name": "getMemberTier",
+                "outputs": [
+                    { "internalType": "uint8", "name": "", "type": "uint8" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+                ],
+                "name": "getMemberName",
+                "outputs": [
+                    { "internalType": "string", "name": "", "type": "string" }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            }
+        ];
+        
+        // Replace with your deployed contract addresses
+        const identityContractAddress = "0x95882869DeD6D33629B5CfC29A69503E9D4b55C2";
+        const communityNFTContractAddress = "0x823C7de79b09738b3AC04e31A7afB61F9d94EA55";
+        
+        let signer;
+        let identityContract;
+        let communityNFTContract;
+        
+        // RPC Configuration - using Polygon Amoy testnet RPC
+        const RPC_ENDPOINT = "https://polygon-amoy.drpc.org";
+        
+        // RPC method to send transactions and call functions directly
+        async function callRPC(method, params) {
+            const response = await fetch(RPC_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    jsonrpc: '2.0',
+                    id: Date.now(),
+                    method: method,
+                    params: params
+                })
+            });
+            
+            const data = await response.json();
+            if (data.error) {
+                throw new Error(data.error.message);
+            }
+            return data.result;
+        }
+        
+        // Function to encode function call for smart contract interaction
+        function encodeFunctionData(abi, functionName, args) {
+            // This creates an ethers interface to encode the function data
+            const iface = new ethers.utils.Interface(abi);
+            return iface.encodeFunctionData(functionName, args);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('connect-wallet').addEventListener('click', connectWallet);
+            
+            // Register Identity: Use primary function, fallback to RPC if needed
+            document.getElementById('register-identity').addEventListener('click', async function() {
+                // Use the primary function first, but with an option to use RPC
+                try {
+                    await registerIdentity();
+                } catch (error) {
+                    console.log("Primary registerIdentity failed, trying RPC fallback: ", error);
+                    await registerIdentityRPC();
+                }
+            });
+            
+            // Verify Identity: Use primary function, fallback to RPC if needed
+            document.getElementById('verify-identity').addEventListener('click', async function() {
+                // Use the primary function first, but with an option to use RPC
+                try {
+                    await verifyIdentity();
+                } catch (error) {
+                    console.log("Primary verifyIdentity failed, trying RPC fallback: ", error);
+                    await verifyIdentityRPC();
+                }
+            });
+            
+            document.getElementById('mint-community-nft-member').addEventListener('click', mintCommunityNFTForMember);
+            document.getElementById('mint-founder-nft').addEventListener('click', mintFounderNFT);
+            document.getElementById('mint-community-nft-higher').addEventListener('click', mintCommunityNFTForHigherTier);
+        });
+        
+        async function connectWallet() {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    // Request account access
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    
+                    // Create ethers provider and signer
+                    const provider = new ethers.providers.Web3Provider(window.ethereum);
+                    signer = provider.getSigner();
+                    
+                    // Create contract instances
+                    identityContract = new ethers.Contract(identityContractAddress, identityContractABI, signer);
+                    communityNFTContract = new ethers.Contract(communityNFTContractAddress, communityNFTContractABI, signer);
+                    
+                    // Update UI
+                    document.getElementById('wallet-status').textContent = 'Connected';
+                    document.getElementById('wallet-address').textContent = accounts[0];
+                    document.getElementById('connect-wallet').textContent = 'Connected';
+                    document.getElementById('connect-wallet').disabled = true;
+                    
+                    // Enable other buttons
+                    document.getElementById('register-identity').disabled = false;
+                    document.getElementById('verify-identity').disabled = false;
+                    document.getElementById('mint-community-nft').disabled = false;
+                    
+                    showMessage('Wallet connected successfully!', 'success');
+                } catch (error) {
+                    console.error('Error connecting wallet:', error);
+                    showMessage('Error connecting wallet: ' + error.message, 'error');
+                }
+            } else {
+                showMessage('Please install MetaMask to use this DApp!', 'error');
+            }
+        }
+        
+        async function registerIdentity() {
+            try {
+                const fingerprintHash = document.getElementById('fingerprint-hash').value;
+                const commitment = document.getElementById('zkp-commitment').value;
+                const challenge = document.getElementById('zkp-challenge').value;
+                const response = document.getElementById('zkp-response').value;
+                
+                if (!fingerprintHash || !commitment || !challenge || !response) {
+                    showMessage('Please fill in all fields', 'error');
+                    return;
+                }
+                
+                // Call the ZKP-enabled contract function
+                const tx = await identityContract.registerIdentityWithZKP(fingerprintHash, commitment, challenge, response);
+                showMessage('Transaction sent! Waiting for confirmation...', 'success');
+                
+                // Wait for transaction to be mined
+                await tx.wait();
+                showMessage('Identity registered successfully!', 'success');
+                
+                // Clear form
+                document.getElementById('fingerprint-hash').value = '';
+                document.getElementById('zkp-commitment').value = '';
+                document.getElementById('zkp-challenge').value = '';
+                document.getElementById('zkp-response').value = '';
+                
+            } catch (error) {
+                console.error('Error registering identity:', error);
+                showMessage('Error registering identity: ' + error.message, 'error');
+            }
+        }
+        
+        async function verifyIdentity() {
+            try {
+                const walletToVerify = document.getElementById('verify-wallet').value;
+                
+                if (!walletToVerify) {
+                    showMessage('Please enter a wallet address to verify', 'error');
+                    return;
+                }
+                
+                // Call identity contract function
+                const isValid = await identityContract.verifyIdentity(walletToVerify);
+                
+                // Check community membership - THIS WAS ON WRONG CONTRACT
+                const isCommunityMember = await communityNFTContract.isCommunityMember(walletToVerify);
+                
+                if (isValid) {
+                    // Get full identity details
+                    const identityData = await identityContract.getIdentity(walletToVerify);
+                    
+                    let identityHTML = `
+                        <h3>Identity Details</h3>
+                        <p><strong>Wallet:</strong> ${walletToVerify}</p>
+                        <p><strong>Verified:</strong> Yes</p>
+                        <p><strong>Fingerprint Hash:</strong> ${identityData.fingerprintHash.substring(0, 20)}...</p>
+                        <p><strong>Registration Date:</strong> ${new Date(identityData.registrationDate.toNumber() * 1000).toLocaleString()}</p>
+                    `;
+                    
+                    if (isCommunityMember) {
+                        identityHTML += `<p><strong>Status:</strong> <span class="community-badge">Community Member</span></p>`;
+                    }
+                    
+                    document.getElementById('identity-info').innerHTML = identityHTML;
+                    
+                    showMessage('Identity verified successfully!', 'success');
+                } else {
+                    document.getElementById('identity-info').innerHTML = `
+                        <h3>Identity Details</h3>
+                        <p><strong>Wallet:</strong> ${walletToVerify}</p>
+                        <p><strong>Verified:</strong> No</p>
+                        <p>No identity found for this wallet address.</p>
+                    `;
+                    
+                    showMessage('Identity not found for this wallet.', 'error');
+                }
+            } catch (error) {
+                console.error('Error verifying identity:', error);
+                showMessage('Error verifying identity: ' + error.message, 'error');
+            }
+        }
+        
+        async function mintCommunityNFTForMember() {
+            try {
+                const name = document.getElementById('member-name').value;
+                const periodJoined = document.getElementById('period-joined').value;
+                
+                if (!name) {
+                    showMessage('Please enter your name', 'error');
+                    return;
+                }
+                
+                if (!periodJoined) {
+                    showMessage('Please enter the period/semester you joined', 'error');
+                    return;
+                }
+                
+                // Convert period to timestamp (simplified)
+                const periodTimestamp = new Date(periodJoined.split('/')[0], 0, 1).getTime() / 1000;
+                
+                // Call community NFT contract function to mint for the caller as a member
+                const tx = await communityNFTContract.mintCommunityNFTForMember(
+                    name,
+                    periodTimestamp
+                );
+                
+                showMessage('Registering as Community Member! Waiting for confirmation...', 'success');
+                
+                // Wait for transaction to be mined
+                const receipt = await tx.wait();
+                
+                // Find the token ID from the event
+                let tokenId;
+                for (let i = 0; i < receipt.logs.length; i++) {
+                    try {
+                        const parsedLog = communityNFTContract.interface.parseLog(receipt.logs[i]);
+                        if (parsedLog && parsedLog.name === 'MemberAdded') {
+                            tokenId = parsedLog.args.tokenId;
+                            break;
+                        }
+                    } catch (e) {
+                        // Continue to next log if parsing fails
+                        continue;
+                    }
+                }
+                
+                showMessage(`Community NFT minted successfully! Token ID: ${tokenId}`, 'success');
+                
+                // Clear form
+                document.getElementById('member-name').value = '';
+                document.getElementById('period-joined').value = '';
+                
+            } catch (error) {
+                console.error('Error minting community NFT as member:', error);
+                showMessage('Error minting community NFT: ' + error.message, 'error');
+            }
+        }
+        
+        // Function to mint Founder NFT (for the first community member)
+        async function mintFounderNFT() {
+            try {
+                const name = document.getElementById('member-name').value;
+                const periodJoined = document.getElementById('period-joined').value;
+                
+                if (!name) {
+                    showMessage('Please enter the founder\'s name', 'error');
+                    return;
+                }
+                
+                if (!periodJoined) {
+                    showMessage('Please enter the period/semester joined', 'error');
+                    return;
+                }
+                
+                // Convert period to timestamp (simplified)
+                const periodTimestamp = new Date(periodJoined.split('/')[0], 0, 1).getTime() / 1000;
+                
+                // Get the connected wallet address
+                const connectedAddress = await signer.getAddress();
+                
+                // Call community NFT contract function to mint founder NFT
+                const tx = await communityNFTContract.mintFounderNFT(
+                    connectedAddress,
+                    name,
+                    periodTimestamp
+                );
+                
+                showMessage('Minting Founder NFT! Waiting for confirmation...', 'success');
+                
+                // Wait for transaction to be mined
+                const receipt = await tx.wait();
+                
+                // Find the token ID from the event
+                let tokenId;
+                for (let i = 0; i < receipt.logs.length; i++) {
+                    try {
+                        const parsedLog = communityNFTContract.interface.parseLog(receipt.logs[i]);
+                        if (parsedLog && parsedLog.name === 'FounderAssigned') {
+                            tokenId = parsedLog.args.tokenId;
+                            break;
+                        }
+                    } catch (e) {
+                        // Continue to next log if parsing fails
+                        continue;
+                    }
+                }
+                
+                showMessage(`Founder NFT minted successfully! Token ID: ${tokenId}`, 'success');
+                
+                // Clear form
+                document.getElementById('member-name').value = '';
+                document.getElementById('period-joined').value = '';
+                
+            } catch (error) {
+                console.error('Error minting founder NFT:', error);
+                showMessage('Error minting founder NFT: ' + error.message, 'error');
+            }
+        }
+        
+        // Higher tier minting function (for leaders and founders only)
+        async function mintCommunityNFTForHigherTier() {
+            try {
+                const name = document.getElementById('member-name').value;
+                const periodJoined = document.getElementById('period-joined').value;
+                const tierValue = document.getElementById('member-tier').value;
+                
+                if (!name) {
+                    showMessage('Please enter the member\'s name', 'error');
+                    return;
+                }
+                
+                if (!periodJoined) {
+                    showMessage('Please enter the period/semester joined', 'error');
+                    return;
+                }
+                
+                // Convert period to timestamp (simplified)
+                const periodTimestamp = new Date(periodJoined.split('/')[0], 0, 1).getTime() / 1000;
+                
+                // The recipient's wallet address would need to be specified
+                // For this simplified version, we'll mint to the caller's address
+                // In a real implementation, you'd have a field for the recipient's address
+                const recipientAddress = await signer.getAddress();
+                
+                // Call community NFT contract function to mint with specific tier
+                const tx = await communityNFTContract.mintCommunityNFT(
+                    recipientAddress,
+                    name,
+                    parseInt(tierValue),
+                    periodTimestamp
+                );
+                
+                showMessage('Minting Community NFT with specified tier! Waiting for confirmation...', 'success');
+                
+                // Wait for transaction to be mined
+                const receipt = await tx.wait();
+                
+                // Find the token ID from the event
+                let tokenId;
+                for (let i = 0; i < receipt.logs.length; i++) {
+                    try {
+                        const parsedLog = communityNFTContract.interface.parseLog(receipt.logs[i]);
+                        if (parsedLog && parsedLog.name === 'MemberAdded') {
+                            tokenId = parsedLog.args.tokenId;
+                            break;
+                        }
+                    } catch (e) {
+                        // Continue to next log if parsing fails
+                        continue;
+                    }
+                }
+                
+                showMessage(`Community NFT minted successfully! Token ID: ${tokenId}`, 'success');
+                
+                // Clear form
+                document.getElementById('member-name').value = '';
+                document.getElementById('period-joined').value = '';
+                
+            } catch (error) {
+                console.error('Error minting community NFT with higher tier:', error);
+                showMessage('Error minting community NFT: ' + error.message, 'error');
+            }
+        }
+        
+        // RPC-based alternative functions for register and verify
+        
+        // RPC-based identity registration function
+        async function registerIdentityRPC() {
+            try {
+                const fingerprintHash = document.getElementById('fingerprint-hash').value;
+                const commitment = document.getElementById('zkp-commitment').value;
+                const challenge = document.getElementById('zkp-challenge').value;
+                const response = document.getElementById('zkp-response').value;
+
+                if (!fingerprintHash || !commitment || !challenge || !response) {
+                    showMessage('Please fill in all fields', 'error');
+                    return;
+                }
+
+                // Combine ZKP parts
+                const zkpProof = `${commitment}|${challenge}|${response}`;
+
+                // Encode the function call data
+                const encodedData = encodeFunctionData(identityContractABI, 'registerIdentityWithZKP', [fingerprintHash, commitment, challenge, response]);
+
+                // Get the connected wallet address
+                const connectedAddress = await signer.getAddress();
+
+                // Create the transaction object
+                const tx = {
+                    from: connectedAddress,
+                    to: identityContractAddress,
+                    data: encodedData,
+                    gas: '0x6A4000', // 7000000 in hex - increased for ZKP verification
+                };
+
+                // Estimate gas first
+                try {
+                    const estimatedGas = await callRPC('eth_estimateGas', [tx]);
+                    tx.gas = estimatedGas;
+                } catch (gasError) {
+                    console.warn('Gas estimation failed, using default gas limit:', gasError);
+                    tx.gas = '0x1E8480'; // 2000000 in hex
+                }
+
+                // Send the transaction
+                showMessage('Sending transaction via RPC... Please confirm in your wallet', 'success');
+                const txHash = await window.ethereum.request({
+                    method: 'eth_sendTransaction',
+                    params: [tx]
+                });
+
+                showMessage(`Transaction sent! Hash: ${txHash}. Waiting for confirmation...`, 'success');
+
+                // Wait for transaction to be mined
+                await waitForTransactionReceipt(txHash);
+
+                showMessage('Identity registered successfully via RPC!', 'success');
+
+                // Clear form
+                document.getElementById('fingerprint-hash').value = '';
+                document.getElementById('zkp-commitment').value = '';
+                document.getElementById('zkp-challenge').value = '';
+                document.getElementById('zkp-response').value = '';
+
+            } catch (error) {
+                console.error('Error in RPC register identity:', error);
+                showMessage('Error in RPC register identity: ' + error.message, 'error');
+            }
+        }
+
+        // RPC-based identity verification function
+        async function verifyIdentityRPC() {
+            try {
+                const walletToVerify = document.getElementById('verify-wallet').value;
+
+                if (!walletToVerify) {
+                    showMessage('Please enter a wallet address to verify', 'error');
+                    return;
+                }
+
+                // Encode function call for verifyIdentity
+                const encodedData_verify = encodeFunctionData(identityContractABI, 'verifyIdentity', [walletToVerify]);
+                
+                // Make a call to read the contract state
+                let verifyResult;
+                try {
+                    verifyResult = await callRPC('eth_call', [{
+                        to: identityContractAddress,
+                        data: encodedData_verify
+                    }, 'latest']);
+                } catch (callError) {
+                    console.error('Error calling verifyIdentity via RPC:', callError);
+                    showMessage('Error verifying identity via RPC: ' + callError.message, 'error');
+                    return;
+                }
+
+                // Decode the result (bool return value is 32 bytes, padded)
+                const isValid = verifyResult === '0x0000000000000000000000000000000000000000000000000000000000000001';
+
+                // Check community membership using RPC
+                let memberResult;
+                try {
+                    const encodedData_member = encodeFunctionData(communityNFTContractABI, 'isCommunityMember', [walletToVerify]);
+                    memberResult = await callRPC('eth_call', [{
+                        to: communityNFTContractAddress,
+                        data: encodedData_member
+                    }, 'latest']);
+                } catch (memberError) {
+                    console.error('Error checking community membership via RPC:', memberError);
+                    // Continue with assumption of not being a member if this call fails
+                    memberResult = '0x0000000000000000000000000000000000000000000000000000000000000000';
+                }
+                const isCommunityMember = memberResult === '0x0000000000000000000000000000000000000000000000000000000000000001';
+
+                if (isValid) {
+                    // Get full identity details using RPC
+                    let identityResult;
+                    try {
+                        const encodedData_get = encodeFunctionData(identityContractABI, 'getIdentity', [walletToVerify]);
+                        identityResult = await callRPC('eth_call', [{
+                            to: identityContractAddress,
+                            data: encodedData_get
+                        }, 'latest']);
+                    } catch (getIdentityError) {
+                        console.error('Error getting identity details via RPC:', getIdentityError);
+                        showMessage('Error retrieving identity details via RPC: ' + getIdentityError.message, 'error');
+                        return;
+                    }
+
+                    // Decode the result (the return values are packed in 32-byte chunks after function selector)
+                    // Function selector is 4 bytes, so we start reading from index 10
+                    if (identityResult.length >= 10 + 64*4) { // Make sure we have enough data
+                        // Extract the offset for the fingerprintHash string (first 32 bytes after selector)
+                        const fingerprintOffsetHex = identityResult.substring(10, 10 + 64); // First 32 bytes is offset
+                        const fingerprintOffset = parseInt(fingerprintOffsetHex, 16) * 2 + 10; // Convert to byte position
+                        
+                        // Get fingerprint string length and content
+                        const fingerprintLengthHex = identityResult.substring(fingerprintOffset, fingerprintOffset + 64);
+                        const fingerprintLength = parseInt(fingerprintLengthHex, 16) * 2; // Length in hex chars
+                        const fingerprintStart = fingerprintOffset + 64; // String content starts after length
+                        const fingerprintHash = identityResult.substring(fingerprintStart, fingerprintStart + fingerprintLength);
+                        
+                        // Extract registration date (4th value, starts at 96 bytes after selector)
+                        const registrationDateHex = identityResult.substring(10 + 64*3, 10 + 64*4);
+                        const registrationDate = parseInt(registrationDateHex, 16);
+                        
+                        let identityHTML = `
+                            <h3>Identity Details</h3>
+                            <p><strong>Wallet:</strong> ${walletToVerify}</p>
+                            <p><strong>Verified:</strong> Yes</p>
+                            <p><strong>Fingerprint Hash:</strong> ${fingerprintHash.substring(0, 20)}...</p>
+                            <p><strong>Registration Date:</strong> ${new Date(registrationDate * 1000).toLocaleString()}</p>
+                        `;
+
+                        if (isCommunityMember) {
+                            identityHTML += `<p><strong>Status:</strong> <span class="community-badge">Community Member</span></p>`;
+                        }
+
+                        document.getElementById('identity-info').innerHTML = identityHTML;
+
+                        showMessage('Identity verified successfully via RPC!', 'success');
+                    } else {
+                        showMessage('Could not decode identity details', 'error');
+                    }
+                } else {
+                    document.getElementById('identity-info').innerHTML = `
+                        <h3>Identity Details</h3>
+                        <p><strong>Wallet:</strong> ${walletToVerify}</p>
+                        <p><strong>Verified:</strong> No</p>
+                        <p>No identity found for this wallet address.</p>
+                    `;
+
+                    showMessage('Identity not found for this wallet via RPC.', 'error');
+                }
+            } catch (error) {
+                console.error('Error in RPC verify identity:', error);
+                showMessage('Error in RPC verify identity: ' + error.message, 'error');
+            }
+        }
+
+        // Helper function to wait for transaction confirmation
+        async function waitForTransactionReceipt(txHash) {
+            let receipt;
+            while (!receipt || !receipt.blockNumber) {
+                await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2 seconds
+                receipt = await callRPC('eth_getTransactionReceipt', [txHash]);
+            }
+            return receipt;
+        }
+        
+        function showMessage(message, type) {
+            const statusEl = document.getElementById('status-message');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 5000);
+            }
+        }
+    </script>
+        <style>
+        .community-badge {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</body>
+</html>
